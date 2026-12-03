@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "defaultLevel": "n2",
+  "levels": [
+    {
+      "id": "n1",
+      "label": "N1",
+      "title": "JLPT N1 文法衝刺刷題",
+      "status": "coming_soon",
+      "tagline": "上級高難度文法與實戰模擬，題庫準備中",
+      "dataUrl": null,
+      "stats": null
+    },
+    {
+      "id": "n2",
+      "label": "N2",
+      "title": "JLPT N2 日語完整教材＆模擬刷題",
+      "status": "ready",
+      "tagline": "10 課完整文法單字教材 ＋ 9 回模擬刷題（270 題）",
+      "dataUrl": "./data/n2/bank.json",
+      "stats": {
+        "questionCount": 270,
+        "grammarCount": 114,
+        "setCount": 9,
+        "vocabCount": 720,
+        "lessonCount": 10
+      },
+      "courseUrl": "./data/n2/course.json"
+    },
+    {
+      "id": "n3",
+      "label": "N3",
+      "title": "JLPT N3 日語完整教材＆模擬刷題",
+      "status": "ready",
+      "tagline": "10 課完整文法單字教材 ＋ 4 回模擬刷題（120 題）",
+      "dataUrl": "./data/n3/bank.json",
+      "stats": {
+        "questionCount": 120,
+        "grammarCount": 94,
+        "setCount": 4,
+        "vocabCount": 648,
+        "lessonCount": 10
+      },
+      "courseUrl": "./data/n3/course.json"
+    },
+    {
+      "id": "n4",
+      "label": "N4",
+      "title": "JLPT N4 日語完整教材＆模擬刷題",
+      "status": "ready",
+      "tagline": "15 課完整文法單字教材 ＋ 4 回模擬刷題（120 題）",
+      "dataUrl": "./data/n4/bank.json",
+      "stats": {
+        "questionCount": 120,
+        "grammarCount": 96,
+        "setCount": 4,
+        "vocabCount": 893,
+        "lessonCount": 15
+      },
+      "courseUrl": "./data/n4/course.json"
+    },
+    {
+      "id": "n5",
+      "label": "N5",
+      "title": "JLPT N5 日語完整教材＆模擬刷題",
+      "status": "ready",
+      "tagline": "15 課完整文法單字教材 ＋ 4 回模擬刷題（120 題）",
+      "dataUrl": "./data/n5/bank.json",
+      "stats": {
+        "questionCount": 120,
+        "grammarCount": 111,
+        "setCount": 4,
+        "vocabCount": 818,
+        "lessonCount": 15
+      },
+      "courseUrl": "./data/n5/course.json"
+    }
+  ]
+}
