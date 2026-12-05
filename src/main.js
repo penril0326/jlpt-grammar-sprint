@@ -2,6 +2,7 @@ import {
   formatTime,
   getFilteredQuestions,
   gradeExam,
+  reshuffleMixedQuestions,
   startExamTimer,
   stopExamTimer,
 } from "./quiz-engine.js";
@@ -180,11 +181,13 @@ function submitExam() {
 
 function startExamSession() {
   if (!state.currentBank) return;
+  const list = getFilteredQuestions(state.currentBank, getCurrentProgress(), state);
   startExamTimer(
     state,
     state.currentBank,
     (sec) => updateTimerDisplay(sec, true),
-    () => submitExam()
+    () => submitExam(),
+    list.length
   );
 }
 
@@ -506,29 +509,44 @@ function bindGlobalEvents() {
   const setSelect = document.getElementById("setSelect");
   const lessonFilter = document.getElementById("lessonFilter");
   const sectionFilter = document.getElementById("sectionFilter");
+  const reshuffleBtn = document.getElementById("reshuffleBtn");
 
-  setSelect.addEventListener("change", () => {
-    state.setFilter = setSelect.value;
+  function refreshAfterFilterChange({ forceResetExam = false } = {}) {
     state.curIdx = 0;
-    state.examSubmitted = false;
-    state.examAnswers = {};
-    state.examScore = null;
+    reshuffleMixedQuestions(state);
+    if (forceResetExam || state.mode === "exam") {
+      state.examSubmitted = false;
+      state.examAnswers = {};
+      state.examScore = null;
+    }
     if (state.mode === "exam") {
       startExamSession();
     }
     renderCurrentQuiz();
+  }
+
+  setSelect.addEventListener("change", () => {
+    state.setFilter = setSelect.value;
+    refreshAfterFilterChange({ forceResetExam: true });
+  });
+
+  reshuffleBtn?.addEventListener("click", () => {
+    if (!state.currentBank) return;
+    if (isExamInProgress() && Object.keys(state.examAnswers).length > 0) {
+      const ok = confirm("目前計時模考已有作答紀錄，重新抽題／洗牌將重設計時與作答，確定要繼續嗎？");
+      if (!ok) return;
+    }
+    refreshAfterFilterChange({ forceResetExam: true });
   });
 
   lessonFilter.addEventListener("change", () => {
     state.lessonFilter = lessonFilter.value;
-    state.curIdx = 0;
-    renderCurrentQuiz();
+    refreshAfterFilterChange();
   });
 
   sectionFilter.addEventListener("change", () => {
     state.sectionFilter = sectionFilter.value;
-    state.curIdx = 0;
-    renderCurrentQuiz();
+    refreshAfterFilterChange();
   });
 
   document.querySelectorAll(".pill[data-mode]").forEach((pill) => {

@@ -45,7 +45,10 @@
     <section class="controls-card">
       <div class="field" style="flex:2; min-width:220px;">
         <label for="setSelect">選擇試題卷 / 刷題範圍</label>
-        <select id="setSelect"></select>
+        <div class="set-select-row">
+          <select id="setSelect"></select>
+          <button type="button" class="btn set-shuffle-btn" id="reshuffleBtn" style="display:none;" title="重新抽題或打亂題序">🔄 重新抽題</button>
+        </div>
       </div>
       <div class="field" id="lessonFilterField">
         <label for="lessonFilter">依課別篩選</label>

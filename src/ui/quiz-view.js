@@ -18,9 +18,12 @@ export function populateFiltersForBank(bank, appState) {
 
   // Sets dropdown
   setSelect.innerHTML = "";
+  const totalCount = (bank.questions || []).length;
   const setOpts = [
     ...(bank.sets || []).map((s) => ({ v: String(s.set_id), t: s.title })),
-    { v: "all", t: `🔥 全部 ${(bank.questions || []).length} 題（依序全刷）` },
+    { v: "mixed_mock", t: "🎯 隨機混合模擬卷（全課・全題型 30 題）" },
+    { v: "mixed_all", t: `🎲 全部 ${totalCount} 題（全課・全題型混合打亂）` },
+    { v: "all", t: `🔥 全部 ${totalCount} 題（依序全刷）` },
     { v: "wrong", t: "❌ 錯題本專攻（只練曾答錯題）" },
     { v: "star", t: "⭐ 星標重點題重練" },
   ];
@@ -122,6 +125,19 @@ export function renderQuizView({ state, bank, progress, callbacks }) {
   const submitWrap = document.getElementById("examSubmitWrap");
   const scoreBox = document.getElementById("examScoreBox");
   const shortcutHint = document.getElementById("shortcutHint");
+  const reshuffleBtn = document.getElementById("reshuffleBtn");
+
+  if (reshuffleBtn) {
+    if (state.setFilter === "mixed_mock") {
+      reshuffleBtn.style.display = "";
+      reshuffleBtn.textContent = "🔄 重新抽題";
+    } else if (state.setFilter === "mixed_all") {
+      reshuffleBtn.style.display = "";
+      reshuffleBtn.textContent = "🔄 重新洗牌";
+    } else {
+      reshuffleBtn.style.display = "none";
+    }
+  }
 
   if (state.curIdx >= list.length) {
     state.curIdx = Math.max(0, list.length - 1);

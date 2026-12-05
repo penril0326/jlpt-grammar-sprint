@@ -408,6 +408,24 @@ textarea {
   font-weight: 600;
 }
 
+.set-select-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.set-select-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+.set-shuffle-btn {
+  height: 38px;
+  padding: 0 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 /* Custom-styled select fixing macOS native chevron misalignment */
 select {
   appearance: none;

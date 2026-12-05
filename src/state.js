@@ -21,6 +21,8 @@ export const state = {
   lessonFilter: "all",
   sectionFilter: "all",
   curIdx: 0,
+  mixedSignature: null,
+  mixedQuestionIds: null,
 
   examSubmitted: false,
   examAnswers: {},
@@ -79,6 +81,8 @@ export function resetQuizSessionForBank(bank) {
   state.lessonFilter = "all";
   state.sectionFilter = "all";
   state.curIdx = 0;
+  state.mixedSignature = null;
+  state.mixedQuestionIds = null;
   state.examSubmitted = false;
   state.examAnswers = {};
   state.examScore = null;
